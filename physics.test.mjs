@@ -58,3 +58,33 @@ test("30 and 144 Hz agree after a second of bouncing", () => {
     fast = run(144);
   for (const k in slow) assert.ok(Math.abs(slow[k] - fast[k]) < 1e-7);
 });
+
+test("crossing keeps the remaining movement for that frame", () => {
+  const left = box("left", 0, 100);
+  const right = box("right", 600, 100);
+  const p = { x: 581, y: 200, vx: 1200, vy: 0 };
+  assert.equal(advance(p, 1 / 60, left, portals(left, [right])), "right");
+  assert.ok(Math.abs(p.x - 37) < 1e-8);
+  assert.equal(p.y, 200);
+  assert.equal(p.vx, 1200);
+  assert.equal(p.vy, 0);
+});
+
+test("fast vertical crossing keeps remaining movement", () => {
+  const top = box("top", 0, 0);
+  const bottom = box("bottom", 0, 460);
+  const p = { x: 254, y: 401, vx: 0, vy: 1200 };
+  assert.equal(advance(p, 1 / 60, top, portals(top, [bottom])), "bottom");
+  assert.equal(p.x, 254);
+  assert.ok(Math.abs(p.y - 37) < 1e-8);
+  assert.equal(p.vy, 1200);
+});
+
+test("fast offset crossing preserves desktop height and velocity across the full frame", () => {
+  const p = { x: 581, y: 200, vx: 1200, vy: 60 };
+  assert.equal(advance(p, 1 / 60, a, portals(a, [b])), "b");
+  assert.ok(Math.abs(p.x - 37) < 1e-8);
+  assert.ok(Math.abs(p.y + b.y - 301) < 1e-8);
+  assert.equal(p.vx, 1200);
+  assert.equal(p.vy, 60);
+});

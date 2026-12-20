@@ -23,11 +23,13 @@ function center() {
 }
 
 function measure() {
-  const border = clamp((outerWidth - innerWidth) / 2, 0, 16);
+  const sideGap = Math.max(0, outerWidth - innerWidth);
+  const heightGap = Math.max(0, outerHeight - innerHeight);
+  const border = clamp(Math.round(sideGap / 2), 0, 16);
   box = {
     id,
     x: screenX + border,
-    y: screenY + Math.max(0, outerHeight - innerHeight - border),
+    y: screenY + Math.max(0, Math.round(heightGap - border)),
     size: { x: innerWidth, y: innerHeight },
   };
   gates = portals(box, peers.values());

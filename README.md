@@ -34,7 +34,7 @@ In `advance()` in `physics.mjs`, the cross axis for a left-to-right shot is y. T
 
 ## What stops the same ball crossing twice?
 
-On each animation frame, `tick()` passes elapsed seconds to `advance()`. It takes small steps and checks the edge against the shared opening. A solid wall reverses one velocity component. At an opening, the first match returns the destination ID immediately.
+On each animation frame, `tick()` passes elapsed seconds to `advance()`. It takes small steps and checks the edge against the shared opening. A solid wall reverses one velocity component. At an opening, the ball shifts into the destination window's coordinates, records that destination ID, and finishes any remaining movement for that frame inside the destination window before returning it.
 
 `publish()` sets the sender’s local ball to `null` before posting. The next frame has nothing to move. In `receive()`, only the named owner keeps the ball. Each transfer increments the revision, so an old or repeated message can’t restart it. If two windows reset at once, the author ID breaks the tie. Before the first shot or reset, the earliest window keeps the ball.
 

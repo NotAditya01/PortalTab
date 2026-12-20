@@ -27,6 +27,8 @@ export function portals(box, peers) {
 export function advance(ball, seconds, box, gates) {
   // Small steps keep fast flicks from skipping a corner.
   const steps = Math.ceil((seconds * Math.hypot(ball.vx, ball.vy)) / 4);
+  let target = null;
+  let activeBox = box;
   for (let i = 0; i < steps; i++) {
     ball.x += (ball.vx * seconds) / steps;
     ball.y += (ball.vy * seconds) / steps;
@@ -34,25 +36,29 @@ export function advance(ball, seconds, box, gates) {
       const velocity = "v" + axis;
       const side = Math.sign(ball[velocity]);
       if (!side) continue;
-      const wall = side > 0 ? box.size[axis] - radius : radius;
+      const wall = side > 0 ? activeBox.size[axis] - radius : radius;
       const overshoot = side * (ball[axis] - wall);
       if (overshoot < 0) continue;
-      const gate = gates.find(
-        (g) =>
-          g.axis === axis &&
-          g.side === side &&
-          ball[g.cross] >= g.from + radius &&
-          ball[g.cross] <= g.to - radius,
-      );
+      const gate = target
+        ? null
+        : gates.find(
+            (g) =>
+              g.axis === axis &&
+              g.side === side &&
+              ball[g.cross] >= g.from + radius &&
+              ball[g.cross] <= g.to - radius,
+          );
       if (gate) {
         const { peer, cross } = gate;
-        ball[cross] += box[cross] - peer[cross];
+        ball[cross] += activeBox[cross] - peer[cross];
         ball[axis] = side > 0 ? radius + overshoot : peer.size[axis] - radius - overshoot;
-        return peer.id;
+        activeBox = peer;
+        target = peer.id;
+        continue;
       }
       ball[axis] = wall - side * overshoot;
       ball[velocity] *= -1;
     }
   }
-  return null;
+  return target;
 }
