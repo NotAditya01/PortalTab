@@ -1,0 +1,45 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PortalTab · Motion lab</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <canvas aria-label="Ball playground. Drag anywhere to launch, or use the arrow keys."></canvas>
+    <header>
+      <h1>
+        <svg viewBox="0 0 46 36" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="4" transform="skewX(-19)">
+            <rect x="13" y="4" width="19" height="28" rx="9" />
+            <rect x="26" y="4" width="19" height="28" rx="9" />
+          </g></svg
+        >PortalTab
+      </h1>
+      <div id="status" role="status">Solo</div>
+      <button id="open">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 5H4v15h15v-9M13 11l8-8m-6 0h6v6" /></svg
+        >Open window
+      </button>
+    </header>
+    <main>
+      <p id="hint">Drag to launch</p>
+      <p id="guide">Open a second window and place it beside this one.</p>
+    </main>
+    <footer>
+      <div>Window<b id="id"></b></div>
+      <div>
+        Speed<b><span id="speed">0</span> <small>px/s</small></b>
+      </div>
+      <div>Transfers<b id="count">00</b></div>
+      <button id="reset">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></svg
+        >Reset<span> ball</span>
+      </button>
+    </footer>
+  </body>
+</html>
